@@ -1,0 +1,195 @@
+/* MesaaS Chat Widget Styles */
+
+/* Variables CSS pour le thème */
+:root {
+  --mesaas-primary: #3b82f6;
+  --mesaas-secondary: #60a5fa;
+  --mesaas-bg: #ffffff;
+  --mesaas-text: #1f2937;
+  --mesaas-user-msg: #3b82f6;
+  --mesaas-agent-msg: #f8fafc;
+  --mesaas-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mesaas-radius: 0.75rem;
+  --mesaas-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --mesaas-shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Thème sombre */
+[data-theme="dark"] {
+  --mesaas-bg: #1f2937;
+  --mesaas-text: #ffffff;
+  --mesaas-agent-msg: #374151;
+}
+
+/* Reset et base styles pour le widget */
+.mesaas-widget-container {
+  font-family: var(--mesaas-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mesaas-text);
+  
+  /* Isolation CSS pour éviter les conflits */
+  all: initial;
+  font-family: var(--mesaas-font);
+}
+
+.mesaas-widget-container * {
+  box-sizing: border-box;
+}
+
+/* Animations personnalisées */
+@keyframes mesaas-slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mesaas-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mesaas-bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mesaas-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes mesaas-typing-dots {
+  0%, 20% {
+    color: transparent;
+    text-shadow: 0.25em 0 0 currentColor, 0.5em 0 0 transparent, 0.75em 0 0 transparent;
+  }
+  40% {
+    color: transparent;
+    text-shadow: 0.25em 0 0 transparent, 0.5em 0 0 currentColor, 0.75em 0 0 transparent;
+  }
+  60%, 100% {
+    color: transparent;
+    text-shadow: 0.25em 0 0 transparent, 0.5em 0 0 transparent, 0.75em 0 0 currentColor;
+  }
+}
+
+/* Classes utilitaires spécifiques au widget */
+.mesaas-slide-up {
+  animation: mesaas-slide-up 0.3s ease-out;
+}
+
+.mesaas-fade-in {
+  animation: mesaas-fade-in 0.2s ease-out;
+}
+
+.mesaas-bounce-in {
+  animation: mesaas-bounce-in 0.4s ease-out;
+}
+
+.mesaas-pulse {
+  animation: mesaas-pulse 2s infinite;
+}
+
+.mesaas-typing-indicator {
+  animation: mesaas-typing-dots 1.4s infinite;
+}
+
+/* Scrollbar personnalisée */
+.mesaas-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mesaas-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mesaas-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.mesaas-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Focus states */
+.mesaas-focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--mesaas-primary);
+}
+
+/* Message bubbles */
+.mesaas-message-bubble {
+  max-width: 85%;
+  word-wrap: break-word;
+  border-radius: var(--mesaas-radius);
+}
+
+.mesaas-message-user {
+  background-color: var(--mesaas-user-msg);
+  color: white;
+  margin-left: auto;
+}
+
+.mesaas-message-agent {
+  background-color: var(--mesaas-agent-msg);
+  color: var(--mesaas-text);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .mesaas-widget-container {
+    font-size: 13px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .mesaas-widget-container {
+    --mesaas-primary: #000000;
+    --mesaas-bg: #ffffff;
+    --mesaas-text: #000000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mesaas-widget-container * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .mesaas-widget-container {
+    display: none !important;
+  }
+}
